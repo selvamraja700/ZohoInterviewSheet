@@ -131,8 +131,8 @@ export function QuestionsView({ filterType, onQuestionClick, platform, setPlatfo
   }, [filterType, search, sort, platform, trackingData]);
 
   return (
-    <div className="main-content">
-      <div className="controls-fixed-wrapper">
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+      <div className="controls-fixed-wrapper" style={{ borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
         <div className="controls-header" style={{ borderRadius: '10px' }}>
           <div className="search-input-wrapper">
             <Search className="search-icon" size={18} />
@@ -162,7 +162,8 @@ export function QuestionsView({ filterType, onQuestionClick, platform, setPlatfo
         </div>
       </div>
 
-      <div className="questions-grid" style={{ marginTop: '130px' }}>
+      <div className="main-content" style={{ paddingTop: '24px' }}>
+        <div className="questions-grid">
         {filteredAndSorted.map(q => (
           <QuestionCard
             key={q.id}
@@ -187,6 +188,7 @@ export function QuestionsView({ filterType, onQuestionClick, platform, setPlatfo
         }}
         onCancel={() => setUnsolveConfirmId(null)}
       />
+    </div>
     </div>
   );
 }

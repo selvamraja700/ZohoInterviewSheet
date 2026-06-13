@@ -15,12 +15,14 @@ function AppContent() {
   return (
     <div className="app-container">
       <Navbar currentPage={currentPage} setPage={setCurrentPage} selectedPlatform={platform} setSelectedPlatform={setPlatform} />
-      {currentPage === 'unsolved' && <QuestionsView filterType="unsolved" onQuestionClick={setSelectedQuestion} platform={platform} setPlatform={setPlatform} />}
-      {currentPage === 'all' && <QuestionsView filterType="all" onQuestionClick={setSelectedQuestion} platform={platform} setPlatform={setPlatform} />}
-      {currentPage === 'completed' && <QuestionsView filterType="completed" onQuestionClick={setSelectedQuestion} platform={platform} setPlatform={setPlatform} />}
-      {currentPage === 'bookmarks' && <QuestionsView filterType="bookmarks" onQuestionClick={setSelectedQuestion} platform={platform} setPlatform={setPlatform} />}
-      {currentPage === 'revision' && <RevisionDash onQuestionClick={setSelectedQuestion} platform={platform} />}
-      {currentPage === 'analytics' && <Analytics />}
+      <div className="scroll-area" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+        {currentPage === 'unsolved' && <QuestionsView filterType="unsolved" onQuestionClick={setSelectedQuestion} platform={platform} setPlatform={setPlatform} />}
+        {currentPage === 'all' && <QuestionsView filterType="all" onQuestionClick={setSelectedQuestion} platform={platform} setPlatform={setPlatform} />}
+        {currentPage === 'completed' && <QuestionsView filterType="completed" onQuestionClick={setSelectedQuestion} platform={platform} setPlatform={setPlatform} />}
+        {currentPage === 'bookmarks' && <QuestionsView filterType="bookmarks" onQuestionClick={setSelectedQuestion} platform={platform} setPlatform={setPlatform} />}
+        {currentPage === 'revision' && <RevisionDash onQuestionClick={setSelectedQuestion} platform={platform} />}
+        {currentPage === 'analytics' && <Analytics />}
+      </div>
       {selectedQuestion && (
         <QuestionPopup question={selectedQuestion} onClose={() => setSelectedQuestion(null)} />
       )}
